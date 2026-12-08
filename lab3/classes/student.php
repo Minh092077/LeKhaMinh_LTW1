@@ -1,102 +1,72 @@
 <?php
-
-class Student
-{
-    public string $studentId;
-    public string $fullName;
+class Student {
+    public string $id;
+    public string $fullname;
     public string $gender;
     public int $birthYear;
-    public float $scoreHtml;
-    public float $scoreCss;
-    public float $scorePhp;
+    public float $html;
+    public float $css;
+    public float $php;
+    public string $mclass;
 
     public function __construct(
-        string $studentId,
-        string $fullName,
-        string $gender,
-        int $birthYear,
-        float $scoreHtml,
-        float $scoreCss,
-        float $scorePhp
+        string $id = '',
+        string $fullname = '',
+        string $gender = '',
+        int $birthYear = 2005,
+        float $html = 0,
+        float $css = 0,
+        float $php = 0,
+        string $mclass = ''
     ) {
-        $this->studentId = $studentId;
-        $this->fullName = $fullName;
+        $this->id = $id;
+        $this->fullname = $fullname;
         $this->gender = $gender;
         $this->birthYear = $birthYear;
-        $this->scoreHtml = $scoreHtml;
-        $this->scoreCss = $scoreCss;
-        $this->scorePhp = $scorePhp;
+        $this->html = $html;
+        $this->css = $css;
+        $this->php = $php;
+        $this->mclass = $mclass;
     }
 
-    public function getTotalScore(): float
-    {
-        return $this->scoreHtml + $this->scoreCss + $this->scorePhp;
+    public function getAge(): int {
+        return (int)date('Y') - $this->birthYear;
     }
 
-    public function getAge(): int
-    {
-        $currentYear = (int)date('Y');
-        return max(0, $currentYear - $this->birthYear);
+    public function getTotal(): float {
+        return $this->html + $this->css + $this->php;
     }
 
-    public function getAverage(): float
-    {
-        return round($this->getTotalScore() / 3, 2);
+    public function getAverage(): float {
+        return round($this->getTotal() / 3, 2);
     }
 
-    public function getRank(): string
-    {
+    public function getRank(): string {
         $avg = $this->getAverage();
-
-        if ($avg >= 9.0) {
-            return "Xuất sắc";
-        }
-        if ($avg >= 8.0) {
-            return "Giỏi";
-        }
-        if ($avg >= 6.5) {
-            return "Khá";
-        }
-        if ($avg >= 5.0) {
-            return "Trung bình";
-        }
-        return "Yếu";
+        if ($avg >= 8.5) return 'Giỏi';
+        if ($avg >= 7.0) return 'Khá';
+        if ($avg >= 5.0) return 'Trung bình';
+        return 'Yếu';
     }
 
-    public function getScholarship(): string
-    {
-        // Đạt học bổng khi điểm TB >= 8.0 và không môn nào dưới 6.5
-        if (
-            $this->getAverage() >= 8.0
-            && $this->scoreHtml >= 6.5
-            && $this->scoreCss >= 6.5
-            && $this->scorePhp >= 6.5
-        ) {
-            return "Đạt";
-        }
-        return "Không đạt";
+    public function getScholarship(): string {
+        return ($this->getAverage() >= 8.5) ? 'Có' : 'Không';
     }
 
-    public function showInfo(): void
-    {
-        $avg = $this->getAverage();
-        $rank = $this->getRank();
-        $scholarship = $this->getScholarship();
-        $badgeClass = $scholarship === "Đạt" ? "bg-success" : "bg-secondary";
-
-        echo '<tr>';
-        echo '<td>' . htmlspecialchars($this->studentId) . '</td>';
-        echo '<td>' . htmlspecialchars($this->fullName) . '</td>';
-        echo '<td>' . htmlspecialchars($this->gender) . '</td>';
-        echo '<td>' . $this->birthYear . '</td>';
-        echo '<td>' . $this->getAge() . '</td>';
-        echo '<td>' . $this->scoreHtml . '</td>';
-        echo '<td>' . $this->scoreCss . '</td>';
-        echo '<td>' . $this->scorePhp . '</td>';
-        echo '<td>' . $this->getTotalScore() . '</td>';
-        echo '<td>' . $avg . '</td>';
-        echo '<td>' . htmlspecialchars($rank) . '</td>';
-        echo '<td><span class="badge ' . $badgeClass . '">' . htmlspecialchars($scholarship) . '</span></td>';
-        echo '</tr>';
+    public function showInfo(): void {
+        echo "<tr>
+            <td>" . htmlspecialchars($this->id) . "</td>
+            <td>" . htmlspecialchars($this->fullname) . "</td>
+            <td>" . htmlspecialchars($this->gender) . "</td>
+            <td>" . $this->birthYear . "</td>
+            <td>" . $this->getAge() . "</td>
+            <td>" . $this->html . "</td>
+            <td>" . $this->css . "</td>
+            <td>" . $this->php . "</td>
+            <td>" . $this->getTotal() . "</td>
+            <td>" . $this->getAverage() . "</td>
+            <td>" . $this->getRank() . "</td>
+            <td>" . $this->getScholarship() . "</td>
+        </tr>";
     }
 }
